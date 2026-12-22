@@ -67,19 +67,25 @@ async function createPdf(name) {
   }
 
   const font = await pdf.embedFont(fontBytes, { subset: true });
-  const firstPageSize = fitFontSize(font, name, 32, 770, 15);
+  const firstLineLeft = 445;
+  const firstLineRight = 1235;
+  const firstPageSize = fitFontSize(font, name, 68, firstLineRight - firstLineLeft, 24);
+  const firstNameWidth = font.widthOfTextAtSize(name, firstPageSize);
   pages[0].drawText(name, {
-    x: 445,
+    x: firstLineLeft + (firstLineRight - firstLineLeft - firstNameWidth) / 2,
     y: 710,
     size: firstPageSize,
     font,
     color: NAME_COLOR,
   });
 
-  const secondPageSize = fitFontSize(font, name, 19, 540, 12);
+  const secondLineStart = 730;
+  const secondLineEnd = 220;
+  const secondPageSize = fitFontSize(font, name, 42, secondLineStart - secondLineEnd, 18);
+  const secondNameWidth = font.widthOfTextAtSize(name, secondPageSize);
   pages[1].drawText(name, {
     x: 1195,
-    y: 730,
+    y: (secondLineStart + secondLineEnd + secondNameWidth) / 2,
     size: secondPageSize,
     font,
     color: NAME_COLOR,
