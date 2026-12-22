@@ -38,22 +38,61 @@
             <span class="step-number">૧</span>
             <div>
               <h2>મહેમાનનું નામ</h2>
-              <p>ગુજરાતી અથવા અંગ્રેજીમાં લખી શકો છો.</p>
+              <p>ગુજરાતી પેસ્ટ કરો અથવા અંગ્રેજી કીબોર્ડથી લખો.</p>
             </div>
           </div>
 
-          <label for="nameInput">નામ</label>
-          <input
-            id="nameInput"
-            name="name"
-            type="text"
-            inputmode="text"
-            autocomplete="off"
-            maxlength="60"
-            placeholder="ઉદાહરણ: હર્ષભાઈ પટેલ"
-            required
-          />
-          <p class="field-hint">આ જ નામ પહેલા અને બીજા પાનાં પર દેખાશે.</p>
+          <div class="input-modes" role="group" aria-label="નામ લખવાની રીત">
+            <button
+              class="mode-button"
+              id="gujaratiModeButton"
+              type="button"
+              aria-pressed="true"
+            >
+              ગુજરાતી / પેસ્ટ
+            </button>
+            <button
+              class="mode-button"
+              id="phoneticModeButton"
+              type="button"
+              aria-pressed="false"
+            >
+              English → ગુજરાતી
+            </button>
+          </div>
+
+          <div id="gujaratiNameField">
+            <label for="nameInput">ગુજરાતીમાં નામ</label>
+            <input
+              id="nameInput"
+              name="name"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              maxlength="60"
+              placeholder="ઉદાહરણ: હર્ષભાઈ પટેલ"
+              required
+            />
+            <p class="field-hint">ગુજરાતી નામ લખો અથવા પેસ્ટ કરો.</p>
+          </div>
+
+          <div id="phoneticNameField" hidden>
+            <label for="phoneticNameInput">અંગ્રેજી કીબોર્ડથી નામ લખો</label>
+            <input
+              id="phoneticNameInput"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="60"
+              placeholder="ઉદાહરણ: harSh paTel"
+            />
+            <p class="field-hint">
+              ઉચ્ચાર પ્રમાણે લખો. ઉદાહરણ: <span lang="en">harSh paTel</span> → હર્ષ પટેલ.
+              અંગ્રેજીથી ગુજરાતી રૂપાંતર તમારા બ્રાઉઝરમાં જ થાય છે.
+            </p>
+          </div>
 
           <button class="primary-button" id="downloadButton" type="submit">
             <span aria-hidden="true">↓</span>
@@ -102,6 +141,6 @@
     <script>
       pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.js";
     </script>
-    <script src="./app.js"></script>
+    <script src="./app.js?v=phonetic-input"></script>
   </body>
 </html>

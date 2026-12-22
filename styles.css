@@ -184,6 +184,36 @@ h1 {
   font-size: 12px;
 }
 
+.input-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.mode-button {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #e4d8d2;
+  border-radius: 9px;
+  background: #fff;
+  color: #66595a;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+
+.mode-button[aria-pressed="true"] {
+  border-color: #a85b70;
+  background: #f8eeeb;
+  color: var(--wine);
+}
+
+.mode-button:focus-visible {
+  outline: 3px solid rgba(121, 35, 63, 0.2);
+  outline-offset: 2px;
+}
+
 label {
   display: block;
   margin-bottom: 8px;

@@ -5,6 +5,11 @@ supplied Gujarati wedding invitation and downloading the personalized PDF.
 
 Names are processed in the browser and are not uploaded to a server or saved.
 
+Choose Gujarati mode to type or paste Gujarati directly, or choose English
+phonetic mode to type Gujarati sounds using an English keyboard (for example,
+`harSh paTel` becomes `હર્ષ પટેલ`). Review the live preview because personal
+name spellings can vary.
+
 ## Run locally
 
 From this folder, run:

@@ -6,6 +6,11 @@ const NAME_COLOR = rgb(0.57, 0.11, 0.27);
 
 const form = document.getElementById("nameForm");
 const nameInput = document.getElementById("nameInput");
+const phoneticNameInput = document.getElementById("phoneticNameInput");
+const gujaratiNameField = document.getElementById("gujaratiNameField");
+const phoneticNameField = document.getElementById("phoneticNameField");
+const gujaratiModeButton = document.getElementById("gujaratiModeButton");
+const phoneticModeButton = document.getElementById("phoneticModeButton");
 const downloadButton = document.getElementById("downloadButton");
 const status = document.getElementById("status");
 const previewEmpty = document.getElementById("previewEmpty");
@@ -20,6 +25,8 @@ let fontBytes;
 let previewTimer;
 let previewToken = 0;
 let lastPdfBytes;
+let inputMode = "gujarati";
+let inputMethodPromise;
 
 async function fetchAsset(url, label) {
   const response = await fetch(url);
@@ -44,6 +51,72 @@ function setStatus(message, isError = false) {
     status.dataset.error = "true";
   } else {
     delete status.dataset.error;
+  }
+}
+
+function updateInputModeUi(mode) {
+  inputMode = mode;
+  const isGujarati = mode === "gujarati";
+  gujaratiNameField.hidden = !isGujarati;
+  phoneticNameField.hidden = isGujarati;
+  nameInput.required = isGujarati;
+  phoneticNameInput.required = !isGujarati;
+  gujaratiModeButton.setAttribute("aria-pressed", String(isGujarati));
+  phoneticModeButton.setAttribute("aria-pressed", String(!isGujarati));
+}
+
+function loadInputMethod() {
+  if (window.bhashaIME && typeof window.bhashaIME.setLanguage === "function") {
+    return Promise.resolve(window.bhashaIME);
+  }
+
+  if (!inputMethodPromise) {
+    inputMethodPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "./vendor/bhasha-ime-injector.js";
+      script.onload = () => {
+        if (window.bhashaIME && typeof window.bhashaIME.setLanguage === "function") {
+          resolve(window.bhashaIME);
+        } else {
+          reject(new Error("ગુજરાતી કીબોર્ડ લોડ થઈ શક્યું નથી. ગુજરાતી મોડ અજમાવો."));
+        }
+      };
+      script.onerror = () => {
+        script.remove();
+        inputMethodPromise = undefined;
+        reject(new Error("ગુજરાતી કીબોર્ડ લોડ થઈ શક્યું નથી. ગુજરાતી મોડ અજમાવો."));
+      };
+      document.body.appendChild(script);
+    });
+  }
+
+  return inputMethodPromise;
+}
+
+async function selectInputMode(mode) {
+  if (mode === inputMode) return;
+
+  updateInputModeUi(mode);
+  if (mode === "gujarati") {
+    if (window.bhashaIME) window.bhashaIME.setLanguage("english");
+    nameInput.focus();
+    schedulePreview();
+    return;
+  }
+
+  setStatus("ગુજરાતી કીબોર્ડ તૈયાર થઈ રહ્યું છે…");
+  try {
+    const inputMethod = await loadInputMethod();
+    inputMethod.setLanguage(inputMode === "english" ? "gujarati" : "english");
+    if (inputMode !== mode) return;
+    phoneticNameInput.focus();
+    schedulePreview();
+  } catch (error) {
+    if (inputMode !== mode) return;
+    updateInputModeUi("gujarati");
+    nameInput.focus();
+    schedulePreview();
+    setStatus(error.message || "ગુજરાતી કીબોર્ડ લોડ થઈ શક્યું નથી.", true);
   }
 }
 
@@ -137,7 +210,8 @@ async function renderPreview(bytes, token) {
 
 function schedulePreview() {
   const token = ++previewToken;
-  const name = nameInput.value.trim().replace(/\s+/gu, " ");
+  const activeInput = inputMode === "gujarati" ? nameInput : phoneticNameInput;
+  const name = activeInput.value.trim().replace(/\s+/gu, " ");
   clearTimeout(previewTimer);
 
   if (!name) {
@@ -181,10 +255,11 @@ function downloadPdf(bytes, name) {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const name = nameInput.value.trim().replace(/\s+/gu, " ");
+  const activeInput = inputMode === "gujarati" ? nameInput : phoneticNameInput;
+  const name = activeInput.value.trim().replace(/\s+/gu, " ");
   if (!name) {
     setStatus("કૃપા કરીને મહેમાનનું નામ લખો.", true);
-    nameInput.focus();
+    activeInput.focus();
     return;
   }
 
@@ -205,7 +280,10 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+gujaratiModeButton.addEventListener("click", () => selectInputMode("gujarati"));
+phoneticModeButton.addEventListener("click", () => selectInputMode("english"));
 nameInput.addEventListener("input", schedulePreview);
+phoneticNameInput.addEventListener("input", schedulePreview);
 
 window.addEventListener("resize", () => {
   if (!lastPdfBytes || previewPages.hidden) return;
