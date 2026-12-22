@@ -164,6 +164,8 @@ async function createPdf(name) {
     color: NAME_COLOR,
     rotate: degrees(-90),
   });
+  // PDF page rotations are clockwise, so 270° turns the scan 90° to the left.
+  pages[1].setRotation(degrees(270));
 
   return pdf.save();
 }
