@@ -97,6 +97,11 @@ async function createPdf(name) {
 
 async function renderPreview(bytes, token) {
   const pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+  if (token === previewToken) {
+    previewEmpty.hidden = true;
+    previewPages.hidden = false;
+  }
+
   try {
     for (let index = 0; index < pageCanvases.length; index += 1) {
       if (token !== previewToken) return;
@@ -118,9 +123,13 @@ async function renderPreview(bytes, token) {
     }
     if (token === previewToken) {
       lastPdfBytes = bytes;
-      previewEmpty.hidden = true;
-      previewPages.hidden = false;
     }
+  } catch (error) {
+    if (token === previewToken) {
+      previewPages.hidden = true;
+      previewEmpty.hidden = false;
+    }
+    throw error;
   } finally {
     await pdf.destroy();
   }
