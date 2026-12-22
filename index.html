@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="gu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#79233f" />
+    <meta
+      name="description"
+      content="તમારી લગ્ન કંકોત્રીમાં મહેમાનનું નામ ઉમેરીને PDF બનાવો."
+    />
+    <title>કંકોત્રી નામ જનરેટર</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="કંકોત્રી નામ જનરેટર">
+        <span class="brand-mark" aria-hidden="true">શુભ</span>
+        <span>
+          <span class="brand-title">લગ્ન કંકોત્રી</span>
+          <span class="brand-subtitle">દરેક મહેમાન માટે વ્યક્તિગત PDF</span>
+        </span>
+      </a>
+      <span class="privacy-note"><span aria-hidden="true">●</span> નામ તમારા ઉપકરણમાં જ રહે છે</span>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <p class="eyebrow">સરળ અને ઝડપી</p>
+        <h1>કંકોત્રીમાં નામ ઉમેરો</h1>
+        <p class="intro-copy">
+          મહેમાનનું નામ લખો. તે કંકોત્રીનાં બંને પાનાં પર ઉમેરાશે અને તમે PDF તરત ડાઉનલોડ કરી શકશો.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="કંકોત્રી PDF બનાવો">
+        <form class="form-card" id="nameForm">
+          <div class="card-heading">
+            <span class="step-number">૧</span>
+            <div>
+              <h2>મહેમાનનું નામ</h2>
+              <p>ગુજરાતી અથવા અંગ્રેજીમાં લખી શકો છો.</p>
+            </div>
+          </div>
+
+          <label for="nameInput">નામ</label>
+          <input
+            id="nameInput"
+            name="name"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            maxlength="60"
+            placeholder="ઉદાહરણ: હર્ષભાઈ પટેલ"
+            required
+          />
+          <p class="field-hint">આ જ નામ પહેલા અને બીજા પાનાં પર દેખાશે.</p>
+
+          <button class="primary-button" id="downloadButton" type="submit">
+            <span aria-hidden="true">↓</span>
+            નામ સાથે PDF ડાઉનલોડ કરો
+          </button>
+          <p class="status" id="status" role="status" aria-live="polite">
+            નામ લખતાં જ નીચે પ્રિવ્યૂ દેખાશે.
+          </p>
+        </form>
+
+        <section class="preview-card" aria-labelledby="previewTitle">
+          <div class="preview-heading">
+            <div>
+              <p class="eyebrow">ઝલક</p>
+              <h2 id="previewTitle">લાઈવ પ્રિવ્યૂ</h2>
+            </div>
+            <span class="page-count">૨ પાનાં</span>
+          </div>
+
+          <div class="preview-empty" id="previewEmpty">
+            <span class="empty-icon" aria-hidden="true">Aa</span>
+            <p>પ્રિવ્યૂ જોવા માટે મહેમાનનું નામ લખો.</p>
+          </div>
+          <div class="preview-pages" id="previewPages" hidden>
+            <figure class="page-preview">
+              <figcaption>પાનું ૧</figcaption>
+              <canvas id="pageOne" aria-label="કંકોત્રીનું પહેલું પાનું"></canvas>
+            </figure>
+            <figure class="page-preview">
+              <figcaption>પાનું ૨</figcaption>
+              <canvas id="pageTwo" aria-label="કંકોત્રીનું બીજું પાનું"></canvas>
+            </figure>
+          </div>
+        </section>
+      </section>
+
+      <p class="privacy-footer">
+        આ સાઇટમાં કોઈ બેકએન્ડ નથી. નામ અને PDF તમારા બ્રાઉઝરમાં જ બનાવવામાં આવે છે.
+      </p>
+    </main>
+
+    <script src="./vendor/regenerator-runtime.min.js"></script>
+    <script src="./vendor/pdf-lib.min.js"></script>
+    <script src="./vendor/fontkit.min.js"></script>
+    <script src="./vendor/pdf.min.js"></script>
+    <script>
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.js";
+    </script>
+    <script src="./app.js"></script>
+  </body>
+</html>
